@@ -7,23 +7,10 @@ package org.cactoos.http;
 import org.cactoos.Input;
 
 /**
- * Wire that is capable of upgrading itself upon an 101 status code.
+ * Delegating wire retained for compatibility.
+ * Use {@link HtUpgradedResponse} to select a negotiated protocol wire.
  *
  * @since 0.1
- * @todo #23:30 min As discovered in #53, the upgrade is not a job of the
- *  wire because it need reading the contents of the response (in this case,
- *  status code). So, this feature would be under the responsibility of a
- *  response-like object. It must be implemented someway like this:
- *  new HtUpgradedResponse(
- *  new IterableOf&lt;&gt;(
- *  new MapEntry&lt;Func&lt;String, Boolean&gt;, Func&lt;URI, Wire&gt;&gt;(
- *  upgrade -&gt; upgrade.contains("TLS"),
- *  HtSecureWire::new
- *  )
- *  )
- *  )
- *  The test HtUpgradeWireTest#testHtUpgrade must be removed after the
- *  implementation of this class.
  */
 public final class HtUpgradeWire implements Wire {
 
